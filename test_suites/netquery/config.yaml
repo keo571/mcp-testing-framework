@@ -1,0 +1,35 @@
+# Configuration for testing Netquery MCP server
+server:
+  command: ["python", "-m", "src.text_to_sql.mcp_server"]
+  timeout: 30
+  working_directory: "../netquery"  # Relative to mcp-testing-framework root
+
+# Tool selection test configuration  
+tool_selection:
+  llm_type: "gemini"  # Use Gemini for tool selection (requires GEMINI_API_KEY)
+  
+  # Test case categories
+  categories:
+    - name: "discovery"
+      description: "Database and schema exploration queries"
+      
+    - name: "data_queries" 
+      description: "Queries for retrieving actual data"
+      
+    - name: "help_requests"
+      description: "Requests for assistance and suggestions"
+      
+    - name: "export_requests"
+      description: "Queries with specific export requirements"
+      
+    - name: "complex_queries"
+      description: "Queries with multiple requirements"
+      
+    - name: "edge_cases"
+      description: "Ambiguous or challenging queries"
+
+# Evaluation settings
+evaluation:
+  save_detailed_report: true
+  report_path: "test_outputs/netquery_evaluation_report.html"
+  verbose_logging: true

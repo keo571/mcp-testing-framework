@@ -1,0 +1,461 @@
+
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>MCP Tool Selection Evaluation Report</title>
+            <style>
+                body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; margin: 40px; }
+                h1 { color: #2c3e50; }
+                table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+                th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+                th { background-color: #f8f9fa; font-weight: bold; }
+                .summary { background: #f8f9fa; padding: 20px; margin: 20px 0; border-radius: 5px; }
+                .metric { display: inline-block; margin: 10px; padding: 15px; background: white; border-radius: 5px; border-left: 4px solid #007bff; }
+            </style>
+        </head>
+        <body>
+            <h1>🔧 MCP Tool Selection Evaluation Report</h1>
+            <p>Generated on September 13, 2025 at 03:15 PM</p>
+            
+            <div class="summary">
+                <h2>📊 Summary Metrics</h2>
+                <div class="metric">
+                    <strong>Overall Accuracy</strong><br>
+                    94.9% (37/39)
+                </div>
+                <div class="metric">
+                    <strong>Tool Selection</strong><br>
+                    94.9% accurate
+                </div>
+                <div class="metric">
+                    <strong>Required Parameters</strong><br>
+                    100.0% accurate
+                </div>
+                <div class="metric">
+                    <strong>Execution Time</strong><br>
+                    131.1s total
+                </div>
+            </div>
+            
+            <h2>📈 Results by Category</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Total Tests</th>
+                        <th>Correct</th>
+                        <th>Accuracy</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+            <tr>
+                <td>edge_cases</td>
+                <td>5</td>
+                <td>3</td>
+                <td>60.0%</td>
+            </tr>
+            <tr>
+                <td>discovery</td>
+                <td>9</td>
+                <td>9</td>
+                <td>100.0%</td>
+            </tr>
+            <tr>
+                <td>help_requests</td>
+                <td>6</td>
+                <td>6</td>
+                <td>100.0%</td>
+            </tr>
+            <tr>
+                <td>data_queries</td>
+                <td>9</td>
+                <td>9</td>
+                <td>100.0%</td>
+            </tr>
+            <tr>
+                <td>export_requests</td>
+                <td>4</td>
+                <td>4</td>
+                <td>100.0%</td>
+            </tr>
+            <tr>
+                <td>complex_queries</td>
+                <td>6</td>
+                <td>6</td>
+                <td>100.0%</td>
+            </tr>
+                </tbody>
+            </table>
+            
+            <h2>📋 Detailed Results</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Query</th>
+                        <th>Expected Tool + Params</th>
+                        <th>Actual Tool + Params</th>
+                        <th>Tool</th>
+                        <th>Required Params</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+            <tr style="background-color: #d4edda;">
+                <td>discovery</td>
+                <td>What tables are available?</td>
+                <td>get_schema({})</td>
+                <td>get_schema({})</td>
+                <td>✅</td>
+                <td>✅</td>
+                <td>1.8s</td>
+            </tr>
+            <tr style="background-color: #d4edda;">
+                <td>discovery</td>
+                <td>What data do you have?</td>
+                <td>get_schema({})</td>
+                <td>get_schema({})</td>
+                <td>✅</td>
+                <td>✅</td>
+                <td>2.6s</td>
+            </tr>
+            <tr style="background-color: #d4edda;">
+                <td>discovery</td>
+                <td>Show me the database structure</td>
+                <td>get_schema({})</td>
+                <td>get_schema({})</td>
+                <td>✅</td>
+                <td>✅</td>
+                <td>2.2s</td>
+            </tr>
+            <tr style="background-color: #d4edda;">
+                <td>discovery</td>
+                <td>Tell me about the load_balancers table</td>
+                <td>get_schema({'table_names': ['load_balancers']})</td>
+                <td>get_schema({'table_names': ['load_balancers']})</td>
+                <td>✅</td>
+                <td>✅</td>
+                <td>4.2s</td>
+            </tr>
+            <tr style="background-color: #d4edda;">
+                <td>discovery</td>
+                <td>I need to understand the data format</td>
+                <td>get_schema({'include_sample_data': True})</td>
+                <td>get_schema({})</td>
+                <td>✅</td>
+                <td>✅</td>
+                <td>2.6s</td>
+            </tr>
+            <tr style="background-color: #d4edda;">
+                <td>data_queries</td>
+                <td>Show me all load balancers</td>
+                <td>text_to_sql({'query': 'Show me all load balancers'})</td>
+                <td>text_to_sql({'query': 'Show me all load balancers'})</td>
+                <td>✅</td>
+                <td>✅</td>
+                <td>2.3s</td>
+            </tr>
+            <tr style="background-color: #d4edda;">
+                <td>data_queries</td>
+                <td>List unhealthy servers</td>
+                <td>text_to_sql({'query': 'List unhealthy servers'})</td>
+                <td>text_to_sql({'query': 'List unhealthy servers'})</td>
+                <td>✅</td>
+                <td>✅</td>
+                <td>3.7s</td>
+            </tr>
+            <tr style="background-color: #d4edda;">
+                <td>data_queries</td>
+                <td>What SSL certificates expire soon?</td>
+                <td>text_to_sql({'query': 'What SSL certificates expire soon?'})</td>
+                <td>text_to_sql({'query': 'SSL certificates expiring soon'})</td>
+                <td>✅</td>
+                <td>✅</td>
+                <td>4.9s</td>
+            </tr>
+            <tr style="background-color: #d4edda;">
+                <td>data_queries</td>
+                <td>Show network traffic trends over time</td>
+                <td>text_to_sql({'query': 'Show network traffic trends over time'})</td>
+                <td>text_to_sql({'query': 'Show network traffic trends over time'})</td>
+                <td>✅</td>
+                <td>✅</td>
+                <td>3.1s</td>
+            </tr>
+            <tr style="background-color: #d4edda;">
+                <td>help_requests</td>
+                <td>What can I ask you?</td>
+                <td>suggest_queries({})</td>
+                <td>suggest_queries({})</td>
+                <td>✅</td>
+                <td>✅</td>
+                <td>2.6s</td>
+            </tr>
+            <tr style="background-color: #d4edda;">
+                <td>help_requests</td>
+                <td>Help me write queries</td>
+                <td>suggest_queries({})</td>
+                <td>suggest_queries({})</td>
+                <td>✅</td>
+                <td>✅</td>
+                <td>2.5s</td>
+            </tr>
+            <tr style="background-color: #d4edda;">
+                <td>help_requests</td>
+                <td>I need help troubleshooting problems</td>
+                <td>suggest_queries({'category': 'troubleshooting'})</td>
+                <td>suggest_queries({'category': 'troubleshooting'})</td>
+                <td>✅</td>
+                <td>✅</td>
+                <td>2.0s</td>
+            </tr>
+            <tr style="background-color: #d4edda;">
+                <td>help_requests</td>
+                <td>Show me performance monitoring examples</td>
+                <td>suggest_queries({'category': 'performance'})</td>
+                <td>suggest_queries({'category': 'performance'})</td>
+                <td>✅</td>
+                <td>✅</td>
+                <td>1.8s</td>
+            </tr>
+            <tr style="background-color: #d4edda;">
+                <td>export_requests</td>
+                <td>Export server data as CSV</td>
+                <td>text_to_sql({'query': 'Export server data', 'export_csv': True})</td>
+                <td>text_to_sql({'query': 'all server data', 'export_csv': True})</td>
+                <td>✅</td>
+                <td>✅</td>
+                <td>3.4s</td>
+            </tr>
+            <tr style="background-color: #d4edda;">
+                <td>export_requests</td>
+                <td>Create an HTML report of load balancer performance</td>
+                <td>text_to_sql({'query': 'load balancer performance', 'export_html': True})</td>
+                <td>text_to_sql({'query': 'load balancer performance metrics', 'export_html': True})</td>
+                <td>✅</td>
+                <td>✅</td>
+                <td>4.2s</td>
+            </tr>
+            <tr style="background-color: #d4edda;">
+                <td>export_requests</td>
+                <td>Show me server stats and save as spreadsheet</td>
+                <td>text_to_sql({'query': 'server stats', 'export_csv': True})</td>
+                <td>text_to_sql({'query': 'show me server statistics', 'export_csv': True})</td>
+                <td>✅</td>
+                <td>✅</td>
+                <td>3.5s</td>
+            </tr>
+            <tr style="background-color: #d4edda;">
+                <td>complex_queries</td>
+                <td>Explain how you found the servers</td>
+                <td>text_to_sql({'query': 'servers', 'show_explanation': True})</td>
+                <td>text_to_sql({'query': 'list all servers', 'show_explanation': True})</td>
+                <td>✅</td>
+                <td>✅</td>
+                <td>7.5s</td>
+            </tr>
+            <tr style="background-color: #d4edda;">
+                <td>complex_queries</td>
+                <td>Show network traffic and explain your analysis</td>
+                <td>text_to_sql({'query': 'network traffic', 'show_explanation': True, 'export_html': True})</td>
+                <td>text_to_sql({'query': 'Show network traffic', 'show_explanation': True})</td>
+                <td>✅</td>
+                <td>✅</td>
+                <td>3.5s</td>
+            </tr>
+            <tr style="background-color: #d4edda;">
+                <td>complex_queries</td>
+                <td>Export all server data with detailed reasoning</td>
+                <td>text_to_sql({'query': 'all server data', 'export_csv': True, 'show_explanation': True})</td>
+                <td>text_to_sql({'query': 'get all server data', 'show_explanation': True, 'export_csv': True})</td>
+                <td>✅</td>
+                <td>✅</td>
+                <td>4.1s</td>
+            </tr>
+            <tr style="background-color: #d4edda;">
+                <td>complex_queries</td>
+                <td>Create a complete report on load balancer performance</td>
+                <td>text_to_sql({'query': 'load balancer performance', 'export_html': True, 'export_csv': True, 'show_explanation': True})</td>
+                <td>text_to_sql({'query': 'load balancer performance metrics', 'show_explanation': True, 'export_csv': True, 'export_html': True})</td>
+                <td>✅</td>
+                <td>✅</td>
+                <td>4.6s</td>
+            </tr>
+            <tr style="background-color: #f8d7da;">
+                <td>edge_cases</td>
+                <td>Tell me about load balancers</td>
+                <td>get_schema({'table_names': ['load_balancers']})</td>
+                <td>text_to_sql({'query': 'Tell me about load balancers'})</td>
+                <td>❌</td>
+                <td>✅</td>
+                <td>8.0s</td>
+            </tr>
+            <tr style="background-color: #d4edda;">
+                <td>edge_cases</td>
+                <td>I'm new here, help me get started</td>
+                <td>suggest_queries({})</td>
+                <td>suggest_queries({})</td>
+                <td>✅</td>
+                <td>✅</td>
+                <td>2.3s</td>
+            </tr>
+            <tr style="background-color: #d4edda;">
+                <td>edge_cases</td>
+                <td>What's the health status?</td>
+                <td>text_to_sql({'query': 'health status'})</td>
+                <td>text_to_sql({'query': 'health status'})</td>
+                <td>✅</td>
+                <td>✅</td>
+                <td>2.6s</td>
+            </tr>
+            <tr style="background-color: #d4edda;">
+                <td>edge_cases</td>
+                <td>Show me everything</td>
+                <td>get_schema({})</td>
+                <td>get_schema({})</td>
+                <td>✅</td>
+                <td>✅</td>
+                <td>5.3s</td>
+            </tr>
+            <tr style="background-color: #f8d7da;">
+                <td>edge_cases</td>
+                <td>How do I check if servers are down?</td>
+                <td>suggest_queries({'category': 'troubleshooting'})</td>
+                <td>text_to_sql({'query': 'check if servers are down'})</td>
+                <td>❌</td>
+                <td>✅</td>
+                <td>3.5s</td>
+            </tr>
+            <tr style="background-color: #d4edda;">
+                <td>data_queries</td>
+                <td>Show VIPs with no healthy backends</td>
+                <td>text_to_sql({'query': 'VIPs with no healthy backends'})</td>
+                <td>text_to_sql({'query': 'Show VIPs with no healthy backends'})</td>
+                <td>✅</td>
+                <td>✅</td>
+                <td>2.5s</td>
+            </tr>
+            <tr style="background-color: #d4edda;">
+                <td>data_queries</td>
+                <td>List F5 load balancers in us-east-1</td>
+                <td>text_to_sql({'query': 'F5 load balancers in us-east-1'})</td>
+                <td>text_to_sql({'query': 'List F5 load balancers in us-east-1'})</td>
+                <td>✅</td>
+                <td>✅</td>
+                <td>2.6s</td>
+            </tr>
+            <tr style="background-color: #d4edda;">
+                <td>data_queries</td>
+                <td>What's the backend pool status?</td>
+                <td>text_to_sql({'query': 'backend pool status'})</td>
+                <td>text_to_sql({'query': "What's the backend pool status?"})</td>
+                <td>✅</td>
+                <td>✅</td>
+                <td>3.0s</td>
+            </tr>
+            <tr style="background-color: #d4edda;">
+                <td>data_queries</td>
+                <td>Show certificates expiring in 30 days</td>
+                <td>text_to_sql({'query': 'certificates expiring in 30 days'})</td>
+                <td>text_to_sql({'query': 'Show certificates expiring in 30 days'})</td>
+                <td>✅</td>
+                <td>✅</td>
+                <td>2.2s</td>
+            </tr>
+            <tr style="background-color: #d4edda;">
+                <td>data_queries</td>
+                <td>Display load balancer performance over the last hour</td>
+                <td>text_to_sql({'query': 'load balancer performance over the last hour'})</td>
+                <td>text_to_sql({'query': 'Display load balancer performance over the last hour'})</td>
+                <td>✅</td>
+                <td>✅</td>
+                <td>2.3s</td>
+            </tr>
+            <tr style="background-color: #d4edda;">
+                <td>complex_queries</td>
+                <td>Show load balancers and export to CSV with explanation</td>
+                <td>text_to_sql({'query': 'Show load balancers', 'export_csv': True, 'show_explanation': True})</td>
+                <td>text_to_sql({'query': 'load balancers', 'show_explanation': True, 'export_csv': True})</td>
+                <td>✅</td>
+                <td>✅</td>
+                <td>3.6s</td>
+            </tr>
+            <tr style="background-color: #d4edda;">
+                <td>discovery</td>
+                <td>Get schema for servers table only</td>
+                <td>get_schema({'table_names': ['servers']})</td>
+                <td>get_schema({'table_names': ['servers']})</td>
+                <td>✅</td>
+                <td>✅</td>
+                <td>3.2s</td>
+            </tr>
+            <tr style="background-color: #d4edda;">
+                <td>discovery</td>
+                <td>Get database schema with sample data</td>
+                <td>get_schema({'include_sample_data': True})</td>
+                <td>get_schema({'include_sample_data': True})</td>
+                <td>✅</td>
+                <td>✅</td>
+                <td>2.6s</td>
+            </tr>
+            <tr style="background-color: #d4edda;">
+                <td>help_requests</td>
+                <td>Give me troubleshooting query suggestions</td>
+                <td>suggest_queries({'category': 'troubleshooting'})</td>
+                <td>suggest_queries({'category': 'troubleshooting'})</td>
+                <td>✅</td>
+                <td>✅</td>
+                <td>3.9s</td>
+            </tr>
+            <tr style="background-color: #d4edda;">
+                <td>export_requests</td>
+                <td>Show server status in HTML format with detailed explanation</td>
+                <td>text_to_sql({'query': 'server status', 'export_html': True, 'show_explanation': True})</td>
+                <td>text_to_sql({'query': 'Show status of all servers', 'show_explanation': True, 'export_html': True})</td>
+                <td>✅</td>
+                <td>✅</td>
+                <td>3.2s</td>
+            </tr>
+            <tr style="background-color: #d4edda;">
+                <td>complex_queries</td>
+                <td>Export all data as both CSV and HTML with full analysis</td>
+                <td>text_to_sql({'query': 'all data', 'export_csv': True, 'export_html': True, 'show_explanation': True})</td>
+                <td>text_to_sql({'query': 'get all network infrastructure data', 'export_csv': True, 'export_html': True})</td>
+                <td>✅</td>
+                <td>✅</td>
+                <td>5.4s</td>
+            </tr>
+            <tr style="background-color: #d4edda;">
+                <td>discovery</td>
+                <td>Tell me about load_balancers and servers tables</td>
+                <td>get_schema({'table_names': ['load_balancers', 'servers']})</td>
+                <td>get_schema({'table_names': ['load_balancers', 'servers']})</td>
+                <td>✅</td>
+                <td>✅</td>
+                <td>3.2s</td>
+            </tr>
+            <tr style="background-color: #d4edda;">
+                <td>discovery</td>
+                <td>Just show me the basic schema</td>
+                <td>get_schema({})</td>
+                <td>get_schema({})</td>
+                <td>✅</td>
+                <td>✅</td>
+                <td>2.6s</td>
+            </tr>
+            <tr style="background-color: #d4edda;">
+                <td>help_requests</td>
+                <td>I need help with performance queries</td>
+                <td>suggest_queries({'category': 'performance'})</td>
+                <td>suggest_queries({'category': 'performance'})</td>
+                <td>✅</td>
+                <td>✅</td>
+                <td>2.5s</td>
+            </tr>
+                </tbody>
+            </table>
+        </body>
+        </html>
+        
